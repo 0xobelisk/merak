@@ -1,0 +1,24 @@
+services:
+  maker:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MERAK_MAKER_PORT:-8787}:8787"
+    environment:
+      MERAK_UNITS_PER_MIST: "${MERAK_UNITS_PER_MIST:-12}"
+    volumes:
+      - maker-data:/data
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      start_period: 15s
+      retries: 6
+volumes:
+  maker-data:

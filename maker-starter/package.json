@@ -1,0 +1,12 @@
+{
+  "name": "merak-maker-starter",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "dependencies": {
+    "@mysten/sui": "2.38.0"
+  }
+}
