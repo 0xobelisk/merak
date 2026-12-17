@@ -9,9 +9,10 @@ import { Provider } from 'jotai';
 import { NETWORK } from '@/app/chain/config';
 import { EnokiFlowProvider } from '@mysten/enoki/react';
 import Header from '@/app/components/header';
-import React from 'react';
+import React, { useEffect } from 'react';
 import AppWrapper from '@/app/wrapper';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { installRecordDirector } from '@/app/lib/record-channel';
 
 const { networkConfig } = createNetworkConfig({
   localnet: { url: getFullnodeUrl('localnet') },
@@ -23,8 +24,22 @@ const { networkConfig } = createNetworkConfig({
 const queryClient = new QueryClient();
 
 function ProvidersContent({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
   const pathname = usePathname();
   const isPreMainnetPage = pathname === '/pre-mainnet';
+
+  useEffect(() => {
+    return installRecordDirector({
+      product: 'merak',
+      enabledByEnv: process.env.NEXT_PUBLIC_RECORD_CHANNEL === 'true',
+      navigate: (path) => {
+        router.push(path);
+        return true;
+      },
+      getRoute: () => pathname || '/',
+      getState: () => ({ network: NETWORK }),
+    });
+  }, [router, pathname]);
 
   return (
     <div>
