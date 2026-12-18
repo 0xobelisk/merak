@@ -1,0 +1,12 @@
+[package]
+name = "merak"
+version = "2.0.0"
+edition = "2024"
+
+[dependencies]
+Sui = { local = "../../../vendor/sui-mainnet-v1.68.1/sui-framework", override = true }
+Dubhe = { local = "../../../vendor/dubhe-v2.0.0" }
+
+[addresses]
+sui = "0x2"
+merak = "0x0"
