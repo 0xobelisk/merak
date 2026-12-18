@@ -5,3 +5,4 @@ export { Assets } from './system/assets';
 export { Dex } from './system/dex';
 export { Wrapper } from './system/wrapper';
 export { getMerakConfig } from './utils';
+export * from './obeliskPq';
